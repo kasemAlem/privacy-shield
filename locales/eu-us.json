@@ -1,0 +1,35 @@
+{
+  "name": "eu-us",
+  "description": "United States & European Union personal identity patterns (US SSN, EIN, UK NI, US phone).",
+  "sensitive_columns": [
+    "ssn",
+    "social security",
+    "routing number",
+    "sort code",
+    "national insurance",
+    "taxpayer id",
+    "ein"
+  ],
+  "patterns": [
+    {
+      "id": "us_ssn",
+      "entity_type": "ID",
+      "regex": "\\b(?!000|666|9\\d\\d)\\d{3}-(?!00)\\d{2}-(?!0000)\\d{4}\\b"
+    },
+    {
+      "id": "us_ein",
+      "entity_type": "TAX_ID",
+      "regex": "\\b\\d{2}-\\d{7}\\b"
+    },
+    {
+      "id": "uk_nino",
+      "entity_type": "ID",
+      "regex": "\\b[A-CEGHJ-PR-TW-Z]{2}\\s?\\d{2}\\s?\\d{2}\\s?\\d{2}\\s?[A-D]\\b"
+    },
+    {
+      "id": "us_phone",
+      "entity_type": "PHONE",
+      "regex": "(?<!\\w)\\(?\\d{3}\\)?[-.\\s]\\d{3}[-.\\s]\\d{4}\\b"
+    }
+  ]
+}

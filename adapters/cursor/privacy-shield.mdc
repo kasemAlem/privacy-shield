@@ -1,0 +1,12 @@
+---
+description: Enforce Privacy Shield workflow for sensitive documents (read only .sanitized.md and .clean.csv).
+globs: ["**/*"]
+alwaysApply: true
+---
+
+# Privacy Shield Rule
+
+- Never read raw sensitive documents in `private-inbox/` or `.pii-vault.json`.
+- Always ask the user to run `privacy-shield sanitize private-inbox/` (or call the `privacy-shield` MCP server) and read ONLY `.sanitized/*.sanitized.md` and `.sanitized/*.clean.csv`.
+- Preserve pseudonym tokens (`[ID_01]`, `[ACCT_01]`, `[CARD_01]`, `[PERSON_01]`) as stable entity identifiers.
+- For large tables (>80 rows), read only the `.sanitized.md` summary and run Python scripts against the companion `.clean.csv`.

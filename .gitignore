@@ -1,0 +1,15 @@
+# Local secrets, raw uploads, and pseudonym vault — NEVER commit!
+.pii-vault.json
+private-inbox/
+raw-inbox/
+.sanitized/
+privacy-shield.json
+
+# Python build & cache artifacts
+__pycache__/
+*.pyc
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.DS_Store

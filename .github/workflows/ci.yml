@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        python-version: ["3.9", "3.11", "3.13"]
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run zero-dependency test suite
+        run: python3 -m unittest discover -s tests -v
+      - name: Smoke-test CLI on synthetic examples
+        run: |
+          python3 -m privacy_shield sanitize examples/ --out /tmp/ps_ci_out --vault /tmp/ps_ci_vault.json
+          python3 -m privacy_shield scan --text "Contact jane@example.com or ID 123456782 (NIS)" --fail-on-pii && exit 1 || true

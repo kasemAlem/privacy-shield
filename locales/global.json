@@ -1,0 +1,82 @@
+{
+  "name": "global",
+  "description": "Universal high-precision PII & developer secrets patterns (Luhn cards, IBAN, emails, phones, API keys).",
+  "sensitive_columns": [
+    "email",
+    "phone",
+    "mobile",
+    "iban",
+    "account number",
+    "account_number",
+    "card number",
+    "card_number",
+    "ssn",
+    "national id",
+    "national_id",
+    "passport",
+    "policy number",
+    "policy_number",
+    "reference",
+    "tax id",
+    "beneficiary",
+    "recipient",
+    "employee name",
+    "account holder",
+    "full name",
+    "payee"
+  ],
+  "patterns": [
+    {
+      "id": "email_address",
+      "entity_type": "EMAIL",
+      "regex": "\\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}\\b"
+    },
+    {
+      "id": "credit_card_luhn",
+      "entity_type": "CARD",
+      "regex": "\\b(?:\\d[ -]*?){13,19}\\b",
+      "validator": "luhn_card"
+    },
+    {
+      "id": "iban_mod97",
+      "entity_type": "IBAN",
+      "regex": "\\b[A-Z]{2}\\d{2}[A-Z0-9 ]{11,30}\\b",
+      "validator": "iban",
+      "ignore_case": false
+    },
+    {
+      "id": "aws_access_key",
+      "entity_type": "SECRET",
+      "regex": "\\b(?:AKIA|ASIA)[0-9A-Z]{16}\\b",
+      "ignore_case": false
+    },
+    {
+      "id": "github_token",
+      "entity_type": "SECRET",
+      "regex": "\\b(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{36,}\\b",
+      "ignore_case": false
+    },
+    {
+      "id": "openai_or_stripe_key",
+      "entity_type": "SECRET",
+      "regex": "\\b(?:sk|pk)_(?:live|test|proj)-[A-Za-z0-9_-]{20,}\\b|\\bsk-[A-Za-z0-9]{32,}\\b",
+      "ignore_case": false
+    },
+    {
+      "id": "jwt_token",
+      "entity_type": "SECRET",
+      "regex": "\\beyJ[A-Za-z0-9_-]{10,}\\.[A-Za-z0-9_-]{10,}\\.[A-Za-z0-9_-]{10,}\\b",
+      "ignore_case": false
+    },
+    {
+      "id": "intl_phone",
+      "entity_type": "PHONE",
+      "regex": "(?<!\\w)\\+\\d{1,3}[\\s.-]?\\(?\\d{1,4}\\)?[\\s.-]?\\d{3,4}[\\s.-]?\\d{3,4}\\b"
+    },
+    {
+      "id": "ipv4_address",
+      "entity_type": "IP",
+      "regex": "\\b(?:(?:25[0-5]|2[0-4]\\d|1?\\d?\\d)\\.){3}(?:25[0-5]|2[0-4]\\d|1?\\d?\\d)\\b"
+    }
+  ]
+}

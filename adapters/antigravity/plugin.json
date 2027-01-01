@@ -1,0 +1,11 @@
+{
+  "name": "privacy-shield",
+  "displayName": "Privacy Shield (Offline PII & Markdown CDR)",
+  "version": "0.1.0",
+  "description": "Offline zero-leak PII pseudonymization and Adaptive Markdown CDR hooks for AI agents — hides sensitive data before the model sees it and cuts token usage by 70-95%.",
+  "suggestedPrompts": [
+    "Analyze the sanitized financial files in private-inbox/",
+    "Check my workspace privacy-shield configuration and locale packs",
+    "Summarize the masked documents in .sanitized/ using Python for totals"
+  ]
+}

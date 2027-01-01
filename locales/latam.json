@@ -1,0 +1,37 @@
+{
+  "name": "latam",
+  "description": "Latin America PII pack (Brazil CPF & CNPJ Mod-11 checksums, Mexico CURP & RFC, Portuguese/Spanish banking headers).",
+  "sensitive_columns": [
+    "cpf",
+    "cnpj",
+    "curp",
+    "rfc",
+    "conta",
+    "agência",
+    "agencia",
+    "clabe",
+    "cuenta"
+  ],
+  "patterns": [
+    {
+      "id": "br_cpf_mod11",
+      "entity_type": "ID",
+      "regex": "(?<!\\d)(\\d{3}\\.?\\d{3}\\.?\\d{3}-?\\d{2})(?!\\d)",
+      "group": 1,
+      "validator": "brazil_cpf"
+    },
+    {
+      "id": "br_cnpj_mod11",
+      "entity_type": "TAX_ID",
+      "regex": "(?<!\\d)(\\d{2}\\.?\\d{3}\\.?\\d{3}/?\\d{4}-?\\d{2})(?!\\d)",
+      "group": 1,
+      "validator": "brazil_cnpj"
+    },
+    {
+      "id": "mx_curp",
+      "entity_type": "ID",
+      "regex": "\\b[A-Z][AEIOUX][A-Z]{2}\\d{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\\d|3[01])[HM](?:AS|BC|BS|CC|CS|CH|CL|CM|DF|DG|GT|GR|HG|JC|MC|MN|MS|NT|NL|OC|PL|QT|QR|SP|SL|SR|TC|TS|TL|VZ|YN|ZS|NE)[B-DF-HJ-NP-TV-Z]{3}[0-9A-Z]\\d\\b",
+      "ignore_case": false
+    }
+  ]
+}

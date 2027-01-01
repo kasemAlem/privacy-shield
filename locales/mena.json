@@ -1,0 +1,37 @@
+{
+  "name": "mena",
+  "description": "Middle East & North Africa PII pack (UAE Emirates ID, Saudi National ID/Iqama Luhn, Gulf/MENA phones, Arabic financial headers).",
+  "sensitive_columns": [
+    "رقم الهوية",
+    "الهوية الوطنية",
+    "رقم الاقامة",
+    "رقم الإقامة",
+    "رقم الحساب",
+    "رقم البطاقة",
+    "رقم الجوال",
+    "رقم الهاتف",
+    "البريد الإلكتروني",
+    "emirates id",
+    "iqama",
+    "national id"
+  ],
+  "patterns": [
+    {
+      "id": "uae_emirates_id",
+      "entity_type": "ID",
+      "regex": "\\b784-\\d{4}-\\d{7}-\\d\\b"
+    },
+    {
+      "id": "saudi_national_id_or_iqama",
+      "entity_type": "ID",
+      "regex": "(?<!\\d)([12]\\d{9})(?!\\d)",
+      "group": 1,
+      "validator": "saudi_id"
+    },
+    {
+      "id": "mena_phone",
+      "entity_type": "PHONE",
+      "regex": "(?<!\\d)(?:\\+(?:971|966|974|965|968|973|962|20)[-\\s]?|05\\d[-\\s]?)\\d{3}[-\\s]?\\d{4}(?!\\d)"
+    }
+  ]
+}

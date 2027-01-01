@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "hooks": {
+    "beforeSubmitPrompt": [
+      {
+        "command": "python3 /path/to/privacy-shield/adapters/claude-code/claude_hook.py prompt"
+      }
+    ]
+  }
+}

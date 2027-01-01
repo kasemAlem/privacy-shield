@@ -1,0 +1,93 @@
+{
+  "name": "israel",
+  "description": "Israel / Hebrew / Arabic financial & identity patterns (Teudat Zehut Luhn, Bank-Branch-Account, IL phones, payslip/bank/insurance headers).",
+  "sensitive_columns": [
+    "תעודת זהות",
+    "מספר זהות",
+    "ת.ז",
+    "מספר חשבון",
+    "מספר פוליסה",
+    "אסמכתא",
+    "4 ספרות אחרונות",
+    "מזהה",
+    "לטובת",
+    "שם העובד",
+    "שם המבוטח",
+    "رقم الهوية",
+    "رقم الحساب",
+    "رقم البطاقة"
+  ],
+  "patterns": [
+    {
+      "id": "il_bank_branch_account",
+      "entity_type": "ACCT",
+      "regex": "\\b\\d{2}-\\d{3}-\\d{4,9}\\b"
+    },
+    {
+      "id": "il_labeled_id",
+      "entity_type": "ID",
+      "regex": "(?:תעודת\\s*זהות|מספר\\s*זהות|ת\\.?ז\\.?|מזהה|رقم\\s*الهوية)\\s*[:#-]?\\s*(\\d{7,9})\\b",
+      "group": 1
+    },
+    {
+      "id": "il_embedded_loan_id",
+      "entity_type": "ID",
+      "regex": "\\b\\d-(\\d{8,9})-\\d+\\b",
+      "group": 1,
+      "validator": "israeli_id"
+    },
+    {
+      "id": "il_labeled_recipient_name",
+      "entity_type": "PERSON",
+      "regex": "(?:לכבוד|לטובת|המבצע|הסוכן\\s+שלך)\\s*:\\s*\\n?\\s*([\\u0590-\\u05FFA-Za-z][\\u0590-\\u05FFA-Za-z'\"\\- ]{1,30}?)(?=\\s+(?:עבור|מזהה|טלפון)\\s*:?|[©|]|\\s*$|\\n)",
+      "group": 1
+    },
+    {
+      "id": "il_employee_name_before_num",
+      "entity_type": "PERSON",
+      "regex": "(?m)^(?!מספר\\s|תעודת\\s|תיק\\s|פוליס|קופת\\s|חשבון\\s)([\\u0590-\\u05FF]{2,16}\\s+[\\u0590-\\u05FF]{2,16})\\s+\\d{7,9}\\b",
+      "group": 1
+    },
+    {
+      "id": "il_employee_num_after_name",
+      "entity_type": "ID",
+      "regex": "(?m)^(?:[\\u0590-\\u05FF]{2,16}\\s+[\\u0590-\\u05FF]{2,16}|\\[PERSON_\\d+\\])\\s+(\\d{7,9})\\b",
+      "group": 1
+    },
+    {
+      "id": "il_name_before_identifier",
+      "entity_type": "PERSON",
+      "regex": "([\\u0590-\\u05FF][\\u0590-\\u05FF'\"\\- ]{2,30})\\s+מזהה\\s+\\d+",
+      "group": 1
+    },
+    {
+      "id": "il_standalone_9digit_id",
+      "entity_type": "ID",
+      "regex": "(?<!\\d)(\\d{9})(?!\\d)",
+      "group": 1,
+      "validator": "israeli_id"
+    },
+    {
+      "id": "il_labeled_account",
+      "entity_type": "ACCT",
+      "regex": "(?:מספר\\s*חשבון|מספר\\s*מעסיק|מח-ן|رقم\\s*الحساب)\\s*[:#-]?\\s*([\\d-]{5,18})",
+      "group": 1
+    },
+    {
+      "id": "il_bank_details_nextline",
+      "entity_type": "ACCT",
+      "regex": "פרטי\\s+חשבון\\s+הבנק[^\\n]*\\n[^\\n]{0,50}?\\b(\\d{5,9})\\b",
+      "group": 1
+    },
+    {
+      "id": "il_phone",
+      "entity_type": "PHONE",
+      "regex": "(?<!\\d)(?:\\+972[-\\s]?|0)(?:5\\d|2|3|4|8|9)[-\\s]?\\d{3}[-\\s]?\\d{4}(?!\\d)"
+    },
+    {
+      "id": "il_long_reference_number",
+      "entity_type": "REF",
+      "regex": "(?<!\\d)\\d{18,26}(?!\\d)"
+    }
+  ]
+}

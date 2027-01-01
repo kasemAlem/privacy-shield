@@ -1,0 +1,40 @@
+{
+  "name": "india",
+  "description": "India PII pack (12-digit Aadhaar Verhoeff checksum, PAN card, IFSC bank codes, Indian mobile phones).",
+  "sensitive_columns": [
+    "aadhaar",
+    "aadhar",
+    "uidai",
+    "pan",
+    "pan number",
+    "ifsc",
+    "bank account",
+    "mobile"
+  ],
+  "patterns": [
+    {
+      "id": "in_aadhaar_verhoeff",
+      "entity_type": "ID",
+      "regex": "(?<!\\d)([2-9]\\d{3}[\\s-]?\\d{4}[\\s-]?\\d{4})(?!\\d)",
+      "group": 1,
+      "validator": "aadhaar_verhoeff"
+    },
+    {
+      "id": "in_pan_card",
+      "entity_type": "TAX_ID",
+      "regex": "\\b[A-Z]{5}\\d{4}[A-Z]\\b",
+      "ignore_case": false
+    },
+    {
+      "id": "in_ifsc_code",
+      "entity_type": "BANK_CODE",
+      "regex": "\\b[A-Z]{4}0[A-Z0-9]{6}\\b",
+      "ignore_case": false
+    },
+    {
+      "id": "in_mobile_phone",
+      "entity_type": "PHONE",
+      "regex": "(?<!\\d)(?:\\+91[-\\s]?|0)?[6-9]\\d{9}(?!\\d)"
+    }
+  ]
+}

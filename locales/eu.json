@@ -1,0 +1,62 @@
+{
+  "name": "eu",
+  "description": "European Union & UK checksum-verified PII pack (DE Steuer-ID, FR NIR mod-97, ES DNI/NIE mod-23, NL BSN 11-proef, IT Codice Fiscale, UK NINO, multilingual EU headers).",
+  "sensitive_columns": [
+    "steuer-id",
+    "steuernummer",
+    "kontonummer",
+    "numéro de compte",
+    "numéro de sécurité sociale",
+    "insee",
+    "nir",
+    "dni",
+    "nie",
+    "nif",
+    "cuenta",
+    "codice fiscale",
+    "bsn",
+    "burgerservicenummer",
+    "national insurance",
+    "sort code"
+  ],
+  "patterns": [
+    {
+      "id": "de_steuer_id",
+      "entity_type": "TAX_ID",
+      "regex": "(?<!\\d)([1-9]\\d{10})(?!\\d)",
+      "group": 1,
+      "validator": "german_steuer_id"
+    },
+    {
+      "id": "fr_nir_insee",
+      "entity_type": "ID",
+      "regex": "\\b[12][\\s.-]?\\d{2}[\\s.-]?(?:0[1-9]|1[0-2])[\\s.-]?(?:\\d{2}|2[AB])[\\s.-]?\\d{3}[\\s.-]?\\d{3}[\\s.-]?\\d{2}\\b",
+      "validator": "french_nir"
+    },
+    {
+      "id": "es_dni_nie",
+      "entity_type": "ID",
+      "regex": "\\b(?:[XYZ]\\d{7}|\\d{8})[-\\s]?[A-Z]\\b",
+      "validator": "spanish_dni_nie",
+      "ignore_case": false
+    },
+    {
+      "id": "nl_bsn",
+      "entity_type": "ID",
+      "regex": "(?:BSN|Burgerservicenummer)\\s*[:#-]?\\s*(\\d{9})\\b",
+      "group": 1,
+      "validator": "dutch_bsn"
+    },
+    {
+      "id": "it_codice_fiscale",
+      "entity_type": "ID",
+      "regex": "\\b[A-Z]{6}\\d{2}[ABCDEHLMPRST]\\d{2}[A-Z]\\d{3}[A-Z]\\b",
+      "ignore_case": false
+    },
+    {
+      "id": "uk_nino",
+      "entity_type": "ID",
+      "regex": "\\b[A-CEGHJ-PR-TW-Z]{2}\\s?\\d{2}\\s?\\d{2}\\s?\\d{2}\\s?[A-D]\\b"
+    }
+  ]
+}

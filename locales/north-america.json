@@ -1,0 +1,40 @@
+{
+  "name": "north-america",
+  "description": "United States & Canada PII pack (US SSN, US EIN, US phones, Canadian SIN Luhn, NA payroll/banking headers).",
+  "sensitive_columns": [
+    "ssn",
+    "social security",
+    "sin",
+    "social insurance",
+    "ein",
+    "taxpayer id",
+    "itin",
+    "routing number",
+    "transit number",
+    "checking account"
+  ],
+  "patterns": [
+    {
+      "id": "us_ssn",
+      "entity_type": "ID",
+      "regex": "\\b(?!000|666|9\\d\\d)\\d{3}-(?!00)\\d{2}-(?!0000)\\d{4}\\b"
+    },
+    {
+      "id": "us_ein",
+      "entity_type": "TAX_ID",
+      "regex": "\\b\\d{2}-\\d{7}\\b"
+    },
+    {
+      "id": "ca_sin_luhn",
+      "entity_type": "ID",
+      "regex": "\\b([1-79]\\d{2}[-\\s]?\\d{3}[-\\s]?\\d{3})\\b",
+      "group": 1,
+      "validator": "canadian_sin"
+    },
+    {
+      "id": "na_phone",
+      "entity_type": "PHONE",
+      "regex": "(?<!\\w)(?:\\+1[-.\\s]?)?\\(?[2-9]\\d{2}\\)?[-.\\s][2-9]\\d{2}[-.\\s]\\d{4}\\b"
+    }
+  ]
+}

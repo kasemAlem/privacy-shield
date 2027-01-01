@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "privacy-shield-ai"
+version = "0.1.0"
+description = "Offline, zero-leak PII pseudonymization and Adaptive Markdown CDR middleware for ANY AI coding agent (Antigravity, Claude Code, Cursor, MCP, CLI)."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+keywords = ["ai-agents", "privacy", "pii-redaction", "antigravity", "claude-code", "cursor", "mcp", "markdown", "token-optimization"]
+
+[project.scripts]
+privacy-shield = "privacy_shield.cli:main"
+
+[project.optional-dependencies]
+pdf = ["pypdf>=4.0"]
+ocr = ["pytesseract>=0.3", "Pillow>=10.0"]
+
+[tool.setuptools.packages.find]
+include = ["privacy_shield*"]

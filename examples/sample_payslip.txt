@@ -1,0 +1,13 @@
+MONTHLY PAYSLIP — SYNTHETIC DEMO (NO REAL DATA)
+Employer: Acme Cloud Systems Ltd.
+Employee Name: Jane Doe
+National ID (Teudat Zehut): 123456782
+Bank Account: 12-731-98765
+Email: jane.doe@example.com
+Mobile: 052-555-1234
+
+Earnings Summary:
+- Base Salary Gross: 24,500.00 NIS
+- Pension Contribution (Employer 6.5%): 1,592.50 NIS
+- Study Fund (Employer 7.5%): 1,837.50 NIS
+- Net Take-Home Pay: 16,820.50 NIS
